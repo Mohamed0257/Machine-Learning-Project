@@ -1,6 +1,12 @@
 # Machine-Learning-Project
+## Part B: Flowers Dataset
+Download from Kaggle:
+https://www.kaggle.com/datasets/alxmamaev/flowers-recognition
 
-## Dataset
+After downloading, place the folder in `data/part_b_flowers/`
+and set `DATA_DIR` in the notebook to that path.
+
+## Part C Dataset
 
 The SANAD dataset is not included in this repository because of its size.
 Download it from [Kaggle](https://www.kaggle.com/datasets/haithemhermessi/sanad-dataset)
