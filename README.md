@@ -42,3 +42,16 @@ The notebook saves its outputs under `models/part_c/`:
 - `tfidf_vectorizer.joblib`: fitted TF-IDF vectorizer.
 - `label_encoder.joblib`: category-to-label mapping.
 - `prepared_splits.joblib`: TF-IDF features and encoded labels for all splits.
+
+## Part C: Logistic Regression
+
+After running Step 1, run `part_c_text/02_logistic_regression.ipynb` to train
+Logistic Regression models with `C` values of 0.1, 1, 5, and 10, then select
+the best one using validation accuracy. The selected model is evaluated once
+on the test set, with a classification report and confusion matrix.
+
+The notebook saves its outputs under `models/part_c/`:
+
+- `logistic_regression_model.joblib`: selected trained model.
+- `lr_results.joblib`: selected `C`, validation/test metrics, and confusion
+  matrix.
