@@ -1,0 +1,6 @@
+# Dataset is downloaded separately and should not be committed.
+data/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
