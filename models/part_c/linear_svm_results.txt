@@ -1,0 +1,32 @@
+LINEAR SVM RESULTS
+==================
+
+Best C: 1
+Best Validation Accuracy: 0.9789
+Best Validation Macro F1: 0.9789
+
+Test Accuracy: 0.9804
+Test Accuracy (%): 98.04%
+
+Hyperparameter Tuning Results:
+     C  Validation Accuracy  Validation Macro F1
+  1.00             0.978895             0.978879
+  0.10             0.977429             0.977416
+ 10.00             0.976990             0.976981
+100.00             0.976843             0.976836
+  0.01             0.969222             0.969189
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     Culture       0.97      0.97      0.97       974
+     Finance       0.99      0.98      0.98       975
+     Medical       0.98      0.98      0.98       975
+    Politics       0.97      0.99      0.98       975
+    Religion       0.98      0.97      0.97       974
+      Sports       1.00      1.00      1.00       975
+        Tech       0.97      0.98      0.97       975
+
+    accuracy                           0.98      6823
+   macro avg       0.98      0.98      0.98      6823
+weighted avg       0.98      0.98      0.98      6823
