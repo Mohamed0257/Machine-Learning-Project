@@ -1,0 +1,13 @@
+streamlit>=1.68
+pandas
+numpy
+scipy
+scikit-learn
+joblib
+Pillow
+scikit-image
+opencv-python
+matplotlib
+seaborn
+nltk
+jupyter
