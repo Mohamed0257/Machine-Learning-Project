@@ -1,0 +1,17 @@
+# Raw datasets are downloaded separately (links in the README) and are not committed...
+data/*
+# ...except the car dataset: it is small and the GUI (Part A tab) reads it to build the dropdown options.
+!data/part_a_cars/
+
+# Large intermediate files that the notebooks regenerate (the GUI does not need them)
+models/part_c/prepared_splits.joblib
+models/part_b/processed_data.npz
+
+# NOTE: the rest of models/ MUST be committed: the GUI loads these saved models and never retrains.
+
+# Python / Jupyter / OS
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.DS_Store
