@@ -21,7 +21,7 @@ A complete machine-learning project containing three tasks: numerical regression
 | Task | Dataset | Main models | Evaluation |
 |---|---|---|---|
 | Numerical | Car price dataset | Linear Regression, KNN Regressor | MAE, RMSE, R-squared |
-| Images | Flowers Recognition | Logistic Regression, KNN, K-Means | Accuracy, classification report, silhouette score |
+| Images | Flowers Recognition | Logistic Regression, KNN, Soft Voting Ensemble, K-Means | Accuracy, classification report, silhouette score |
 | Arabic text | SANAD | Logistic Regression, Linear SVM | Accuracy, macro precision/recall/F1 |
 
 ## Project Structure
@@ -50,6 +50,7 @@ Machine-Learning-Project-dev/
 │   │   ├── knn_model.joblib
 │   │   ├── kmeans_model.joblib
 │   │   ├── kmeans_mapping.joblib
+│   │   ├── ensemble_model.joblib
 │   │   └── processed_data.npz           
 │   └── part_c/
 │       ├── tfidf_vectorizer.joblib
@@ -72,6 +73,7 @@ Machine-Learning-Project-dev/
   - KNN: MAE `2781.40`, RMSE `4436.17`, R-squared `0.9215`
   - Linear Regression: MAE `4941.71`, RMSE `6898.03`, R-squared `0.8102`
 - **Flower classification:** the tuned Logistic Regression achieved `69.91%` test accuracy, while KNN achieved `61.27%`.
+- **Flower ensemble:** the Soft Voting ensemble achieved `66.67%` test accuracy in `ensemble.ipynb`, compared with `68.67%` for Logistic Regression and `58.95%` for KNN on the same test split.
 - **K-Means clustering:** achieved `33.80%` mapped test accuracy with a silhouette score of `0.0136`.
 - **Arabic news classification:** Linear SVM achieved `97.98%` test accuracy, while Logistic Regression achieved `97.89%` (a gap of about 6 articles out of 6,823, so the two models are effectively tied).
 - **Linear Regression from scratch:** the NumPy gradient-descent implementation produces weights, bias, and MSE close to scikit-learn's implementation.
@@ -125,7 +127,8 @@ This task uses the Kaggle Flowers Recognition dataset (4,317 images, 5 classes: 
 5. Tune and train Logistic Regression.
 6. Run `02_classification_kmeans.ipynb`.
 7. Train and evaluate KNN and K-Means.
-8. Save the processed features and trained models.
+8. Run `ensemble.ipynb` to combine Logistic Regression and KNN with soft voting.
+9. Save the processed features and trained models.
 
 ### Results
 
@@ -134,6 +137,30 @@ This task uses the Kaggle Flowers Recognition dataset (4,317 images, 5 classes: 
 | Logistic Regression (`C=0.01`) | `69.91%` accuracy |
 | KNN (`k=15`) | `61.27%` accuracy |
 | K-Means (`k=5`) | `33.80%` mapped test accuracy |
+
+### Soft Voting Ensemble
+
+`ensemble.ipynb` loads the processed train/test split and the trained Logistic Regression and KNN models. It combines both models using scikit-learn's `VotingClassifier` with `voting="soft"`:
+
+- Logistic Regression with `C=0.003`
+- KNN with `n_neighbors=11`
+- The ensemble averages the class probabilities predicted by both models
+
+On the test split used in the ensemble notebook (`648` images):
+
+| Model | Test accuracy |
+|---|---:|
+| Logistic Regression | `68.67%` |
+| KNN | `58.95%` |
+| Soft Voting Ensemble | `66.67%` |
+
+The ensemble achieved a macro precision of `0.66`, macro recall of `0.66`, and macro F1-score of `0.66`. Sunflower was the strongest class (F1 `0.79`), while daisy and rose were the weakest (F1 `0.59` and `0.57`, respectively). It did not outperform the standalone Logistic Regression on this run, but it produced a result closer to Logistic Regression than to KNN.
+
+The notebook saves:
+
+```text
+models/part_b/ensemble_model.joblib
+```
 
 The K-Means silhouette score is `0.0136`, indicating substantial overlap between the extracted features and weak natural cluster separation. Its confusion matrix is also highly concentrated, so the mapped K-Means result should be interpreted as an unsupervised baseline rather than a flower classifier.
 
