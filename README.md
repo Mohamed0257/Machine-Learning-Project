@@ -33,8 +33,8 @@ Machine-Learning-Project-dev/
 ├── data/
 │   ├── part_a_cars/
 │   │   └── car_price_dataset.csv
-│   ├── part_b_flowers/                  # Download required (flowers/<class>/*.jpg inside)
-│   └── part_c_sanad/                    # Download required
+│   ├── part_b_flowers/                 
+│   └── part_c_sanad/                    
 ├── gui/
 │   ├── app.py
 │   └── utils.py
